@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0070ff">
+    <title>Генератор паролей</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ + ТАБЫ -->
+    <header>
+      <button id="menu-btn" aria-label="Открыть меню">
+        <svg><use href="icons.svg#ic-menu"/></svg>
+      </button>
+      <h1>Генератор паролей</h1>
+
+      <nav role="tablist">
+        <button role="tab" aria-selected="true" data-tab="gen">Генератор</button>
+        <button role="tab" aria-selected="false" data-tab="saved">Сохранённые</button>
+      </nav>
+    </header>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МЕНЮ (NAVIGATION DRAWER) -->
+    <aside id="drawer">
+      <div>
+        <svg><use href="icons.svg#ic-key"/></svg>
+        <span>Генератор паролей</span>
+      </div>
+      <nav>
+        <a href="#settings"><svg><use href="icons.svg#ic-settings"/></svg>Настройки</a>
+        <a href="#sync"><svg><use href="icons.svg#ic-sync"/></svg>Синхронизация</a>
+        <hr>
+        <a href="#about"><svg><use href="icons.svg#ic-help"/></svg>О программе</a>
+      </nav>
+    </aside>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main>
+      <section id="gen">
+        <p>Вкладка «Генератор» — пока пусто</p>
+      </section>
+      <section id="saved" hidden>
+        <p>Вкладка «Сохранённые» — пока пусто</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

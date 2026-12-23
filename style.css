@@ -1,0 +1,172 @@
+:root {
+  --primary: #0070ff;
+  --on-primary: #ffffff;
+  --surface: #ffffff;
+  --bg: #f5f6f8;
+  --text: #212121;
+  --icon-muted: #757575;
+  --divider: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ВЕРХНЯЯ ПАНЕЛЬ (APP BAR + TABS) */
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#menu-btn {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 16px;
+  display: flex;
+  cursor: pointer;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 500;
+  padding-left: 12px;
+}
+
+header nav {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+header [role="tab"] {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: rgba(255, 255, 255, .75);
+  font: 500 14px/1 inherit;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 14px 8px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+
+header [role="tab"][aria-selected="true"] {
+  color: var(--on-primary);
+  border-bottom-color: var(--on-primary);
+}
+
+/* ВЫЕЗЖАЮЩЕЕ МЕНЮ (DRAWER) */
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 280px;
+  max-width: 82vw;
+  background: var(--surface);
+  z-index: 30;
+  transform: translateX(-100%);
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+aside.open {
+  transform: translateX(0);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+/* Затемнение фона при открытом меню */
+aside::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: -1;
+}
+
+aside.open::before {
+  left: 280px;
+  width: 100vw;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Шапка шторки с уменьшенным ключом и отступом */
+aside > div {
+  background: var(--primary);
+  color: var(--on-primary);
+  height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 19px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+aside > div svg {
+  width: 22px;
+  height: 22px;
+}
+
+aside nav {
+  padding: 8px 0;
+}
+
+aside a {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 13px 16px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+aside a:active {
+  background: rgba(0, 0, 0, .06);
+}
+
+aside a svg {
+  color: var(--icon-muted);
+}
+
+aside hr {
+  border: 0;
+  border-top: 1px solid var(--divider);
+  margin: 8px 0;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+main {
+  padding: 16px;
+}
