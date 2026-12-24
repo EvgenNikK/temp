@@ -227,8 +227,9 @@ main > section {
   gap: 14px;
   padding: 16px;
   background: #edf5ff;
-  font-size: 14.5px;
-  color: #3c4858;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1E293B;
 }
 
 .hint svg {
