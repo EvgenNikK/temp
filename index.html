@@ -37,8 +37,18 @@
 
     <!-- ОСНОВНОЙ КОНТЕНТ -->
     <main>
-      <section id="gen">
-        <p>Вкладка «Генератор» — пока пусто</p>
+            <section id="gen">
+        <div class="field">
+          <input id="target" type="text" placeholder=" " autocomplete="off">
+          <svg><use href="icons.svg#ic-globe"/></svg>
+          <label for="target" data-full="Сайт, емайл, программа" data-short="Сайт..."></label>
+          <small>Сайт, емайл, программа</small>
+        </div>
+
+        <button class="btn" type="button" id="gen-btn">
+          <svg><use href="icons.svg#ic-key"/></svg>
+          Генерировать
+        </button>
       </section>
       <section id="saved">
         <p>Вкладка «Сохранённые» — пока пусто</p>
