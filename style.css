@@ -6,6 +6,7 @@
   --text: #212121;
   --muted: #757575;
   --divider: #e0e0e0;
+  --ease: .25s cubic-bezier(.4, 0, .2, 1);
 }
 
 * {
@@ -16,7 +17,7 @@
 }
 
 body {
-  font: 16px/1.45 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -36,6 +37,12 @@ svg {
   flex-shrink: 0;
 }
 
+/* ЗАПРЕТ СЛУЧАЙНОГО ВЫДЕЛЕНИЯ ТЕКСТА НА КНОПКАХ И В МЕНЮ */
+header, aside, .btn {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* ВЕРХНЯЯ ПАНЕЛЬ + ТАБЫ */
 header {
   display: grid;
@@ -47,6 +54,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
+  padding-top: env(safe-area-inset-top);
 }
 
 #menu-btn {
@@ -79,7 +87,7 @@ header nav::after {
   width: 50%;
   height: 3px;
   background: var(--on-primary);
-  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  transition: transform var(--ease);
 }
 
 body[data-page="1"] header nav::after {
@@ -114,9 +122,10 @@ aside {
   background: var(--surface);
   z-index: 30;
   transform: translateX(-100%);
-  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  transition: transform var(--ease);
   display: flex;
   flex-direction: column;
+  padding-top: env(safe-area-inset-top);
 }
 
 aside.open {
@@ -124,20 +133,21 @@ aside.open {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
 }
 
+/* Исправленный оверлей без привязки к 280px */
 aside::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 100%;
+  width: 100vw;
+  height: 100dvh;
   background: rgba(0, 0, 0, .45);
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s;
-  z-index: -1;
 }
 
 aside.open::before {
-  left: 280px;
-  width: 100vw;
   opacity: 1;
   pointer-events: auto;
 }
@@ -194,8 +204,9 @@ main {
   flex: 1;
   display: flex;
   width: 200%;
-  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  transition: transform var(--ease);
   touch-action: pan-y;
+  will-change: transform;
 }
 
 body[data-page="1"] main {
@@ -204,7 +215,7 @@ body[data-page="1"] main {
 
 main > section {
   width: 50%;
-  padding: 20px 16px;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
 }
 
 #gen {
@@ -220,11 +231,11 @@ main > section {
   border-radius: 10px;
 }
 
-/* ПЛАШКА-ПОДСКАЗКА */
+/* ПЛАШКА-ПОДСКАЗКА (ИКОНКА ПО ВЕРХНЕМУ КРАЮ) */
 .hint {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 12px;
   padding: 16px;
   background: #edf5ff;
   font-size: 14px;
@@ -236,9 +247,10 @@ main > section {
   width: 22px;
   height: 22px;
   color: var(--primary);
+  margin-top: 1px;
 }
 
-/* ТЕКСТОВОЕ ПОЛЕ (OUTLINED) */
+/* ТЕКСТОВОЕ ПОЛЕ (БЕЗ ПРЫЖКА ПРИ ФОКУСЕ) */
 .field {
   position: relative;
 }
@@ -251,7 +263,7 @@ main > section {
   background: var(--surface);
   border: 1.5px solid #c4cdd5;
   outline: none;
-  transition: border-color .15s;
+  transition: border-color .15s, box-shadow .15s;
 }
 
 .field svg {
@@ -271,6 +283,10 @@ main > section {
   color: #8c96a4;
   background: var(--surface);
   pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 60px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: transform .15s, font-size .15s, color .15s;
 }
 
@@ -279,8 +295,8 @@ main > section {
 }
 
 .field input:focus {
-  padding: 15.5px 15.5px 15.5px 47.5px;
-  border: 2px solid var(--primary);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 0.5px var(--primary);
 }
 
 .field input:focus + svg {
@@ -293,6 +309,7 @@ main > section {
   font-size: 12px;
   font-weight: 500;
   color: var(--primary);
+  max-width: none;
 }
 
 .field input:focus ~ label::after,
@@ -311,7 +328,7 @@ main > section {
   color: #5c6878;
 }
 
-/* КНОПКА */
+/* КНОПКА С ПЛОТНЫМ ЖИРНЫМ ШРИФТОМ */
 .btn {
   width: 100%;
   height: 50px;
@@ -323,10 +340,10 @@ main > section {
   color: var(--on-primary);
   border: 0;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
-  letter-spacing: .6px;
+  letter-spacing: .8px;
   box-shadow: 0 4px 12px rgba(0, 112, 255, .28);
   cursor: pointer;
   transition: transform .1s, box-shadow .15s, filter .15s;
