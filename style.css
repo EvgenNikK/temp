@@ -326,7 +326,7 @@ main > section {
   border-radius: 10px;
   font: 700 15px/1 inherit;
   text-transform: uppercase;
-  letter-spacing: .8px;
+  letter-spacing: .6px;
   box-shadow: 0 4px 12px rgba(0, 112, 255, .28);
   cursor: pointer;
   transition: transform .1s, box-shadow .15s, filter .15s;
