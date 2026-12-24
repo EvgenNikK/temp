@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0070ff">
     <title>Генератор паролей</title>
-    <link rel="stylesheet" href="style.css?v=1">
+    <link rel="stylesheet" href="style.css?v=11">
   </head>
   <body>
     <!-- ВЕРХНЯЯ ПАНЕЛЬ + ТАБЫ -->
@@ -52,12 +52,41 @@
           <svg><use href="icons.svg#ic-key"/></svg>
           Сгенерировать
         </button>
+        <div class="presets">
+  <span class="presets-title">Популярные сервисы</span>
+  <div class="presets-grid">
+    <button type="button" class="preset-btn" data-domain="gosuslugi.ru">
+      <span class="brand-dot" style="background: #0d4cd3;">Г</span>
+      <span>Госуслуги</span>
+    </button>
+    <button type="button" class="preset-btn" data-domain="google.com">
+      <span class="brand-dot" style="background: #ea4335;">G</span>
+      <span>Google</span>
+    </button>
+    <button type="button" class="preset-btn" data-domain="yandex.ru">
+      <span class="brand-dot" style="background: #fc3f1d;">Я</span>
+      <span>Яндекс</span>
+    </button>
+    <button type="button" class="preset-btn" data-domain="mail.ru">
+      <span class="brand-dot" style="background: #005ff9;">@</span>
+      <span>Mail.ru</span>
+    </button>
+    <button type="button" class="preset-btn" data-domain="vk.com">
+      <span class="brand-dot" style="background: #0077ff;">VK</span>
+      <span>ВКонтакте</span>
+    </button>
+    <button type="button" class="preset-btn" data-domain="sberbank.ru">
+      <span class="brand-dot" style="background: #21a038;">С</span>
+      <span>Сбербанк</span>
+    </button>
+  </div>
+</div>
       </section>
       <section id="saved">
         <p>Вкладка «Сохранённые» — пока пусто</p>
       </section>
     </main>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=1"></script>
   </body>
 </html>

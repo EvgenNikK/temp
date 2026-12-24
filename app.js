@@ -52,3 +52,11 @@ document.addEventListener('touchend', (e) => {
     setPage(page + (dx < 0 ? 1 : -1));
   }
 }, { passive: true });
+const genInput = document.querySelector('#gen input');
+
+document.getElementById('gen').addEventListener('click', (e) => {
+  const preset = e.target.closest('.preset-btn');
+  if (!preset) return;
+  genInput.value = preset.dataset.domain;
+  genInput.focus();
+});

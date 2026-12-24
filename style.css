@@ -362,3 +362,62 @@ main > section {
   filter: brightness(.94);
   box-shadow: 0 2px 6px rgba(0, 112, 255, .2);
 }
+/* Добавляем скругление и запрет выделения к общим правилам */
+.preset-btn {
+  border-radius: 10px;
+}
+
+.presets {
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presets-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1.5px solid #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, transform .1s;
+}
+
+.preset-btn:active {
+  background: #edf5ff;
+  border-color: var(--primary);
+  transform: scale(.98);
+}
+
+.brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
