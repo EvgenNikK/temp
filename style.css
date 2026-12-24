@@ -198,12 +198,40 @@ body[data-page="1"] main {
 
 main > section {
   width: 50%;
-  padding: 16px;
+  padding: 20px 16px;
 }
+
+/* ЦЕНТРОВКА ВКЛАДКИ ГЕНЕРАТОРА */
+#gen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* ПЛАШКА-ПОДСКАЗКА */
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #edf5ff;
+  border-radius: 16px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #3c4858;
+}
+
+.hint svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
 /* TEXT FIELD (OUTLINED MATERIAL DESIGN) */
 .field {
   position: relative;
-  margin-bottom: 20px;
 }
 
 .field input {
@@ -212,18 +240,18 @@ main > section {
   padding: 16px 16px 16px 48px;
   font: 16px/1.2 inherit;
   color: var(--text);
-  background: transparent;
-  border: 1px solid #8e8e8e;
-  border-radius: 4px;
+  background: var(--surface);
+  border: 1.5px solid #c4cdd5;
+  border-radius: 16px;
   outline: none;
   transition: border-color .15s;
 }
 
 .field svg {
   position: absolute;
-  left: 14px;
+  left: 15px;
   top: 16px;
-  color: var(--icon-muted);
+  color: var(--primary);
   pointer-events: none;
   transition: color .15s;
 }
@@ -232,10 +260,11 @@ main > section {
   position: absolute;
   left: 44px;
   top: 18px;
-  padding: 0 4px;
+  padding: 0 6px;
   font-size: 16px;
-  color: var(--icon-muted);
-  background: var(--bg);
+  color: #8c96a4;
+  background: var(--surface);
+  border-radius: 4px;
   pointer-events: none;
   transition: transform .15s, font-size .15s, color .15s;
 }
@@ -248,20 +277,17 @@ main > section {
 /* При фокусе или заполненном поле: поднимаем лейбл и сокращаем текст */
 .field input:focus,
 .field input:not(:placeholder-shown) {
-  padding: 15px 15px 15px 47px;
+  padding: 15.5px 15.5px 15.5px 47.5px;
   border: 2px solid var(--primary);
-}
-
-.field input:focus + svg,
-.field input:not(:placeholder-shown) + svg {
-  color: var(--primary);
 }
 
 .field input:focus ~ label,
 .field input:not(:placeholder-shown) ~ label {
-  transform: translate(-32px, -26px);
+  transform: translate(-30px, -27px);
   font-size: 12px;
+  font-weight: 500;
   color: var(--primary);
+  background: linear-gradient(to bottom, var(--bg) 50%, var(--surface) 50%);
 }
 
 .field input:focus ~ label::after,
@@ -271,25 +297,24 @@ main > section {
 
 /* Если поле заполнено, но фокус ушёл — рамка и лейбл снова нейтральные */
 .field input:not(:focus):not(:placeholder-shown) {
-  border-color: #8e8e8e;
+  border-color: #c4cdd5;
 }
 
-.field input:not(:focus):not(:placeholder-shown) + svg,
 .field input:not(:focus):not(:placeholder-shown) ~ label {
   color: var(--icon-muted);
 }
 
 .field small {
   display: block;
-  margin: 4px 16px 0;
-  font-size: 12px;
-  color: var(--icon-muted);
+  margin: 6px 14px 0;
+  font-size: 12.5px;
+  color: #5c6878;
 }
 
 /* MATERIAL BUTTON */
 .btn {
   width: 100%;
-  height: 44px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -297,21 +322,22 @@ main > section {
   background: var(--primary);
   color: var(--on-primary);
   border: 0;
-  border-radius: 4px;
-  font: 500 14px/1 inherit;
+  border-radius: 16px;
+  font: 600 15px/1 inherit;
   text-transform: uppercase;
   letter-spacing: .75px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+  box-shadow: 0 4px 12px rgba(0, 112, 255, .28);
   cursor: pointer;
-  transition: box-shadow .15s, filter .15s;
+  transition: transform .1s, box-shadow .15s, filter .15s;
 }
 
 .btn svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .btn:active {
-  filter: brightness(.92);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, .28);
+  transform: scale(.985);
+  filter: brightness(.94);
+  box-shadow: 0 2px 6px rgba(0, 112, 255, .2);
 }
