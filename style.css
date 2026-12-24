@@ -231,12 +231,11 @@ main > section {
   border-radius: 10px;
 }
 
-/* ПЛАШКА-ПОДСКАЗКА С КРУПНОЙ ИКОНКОЙ ПО ЦЕНТРУ */
+/* ПЛАШКА-ПОДСКАЗКА С ВОДЯНЫМ ЗНАКОМ */
 .hint {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  padding: 16px 18px;
   background: #edf5ff;
   font-size: 14px;
   line-height: 1.45;
@@ -244,12 +243,14 @@ main > section {
 }
 
 .hint svg {
-  width: 34px;
-  height: 34px;
-  padding: 6px;
-  border-radius: 50%;
-  background: rgba(0, 112, 255, 0.12);
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  width: 84px;
+  height: 84px;
   color: var(--primary);
+  opacity: 0.09;
+  pointer-events: none;
 }
 
 /* ТЕКСТОВОЕ ПОЛЕ (БЕЗ ПРЫЖКА ПРИ ФОКУСЕ) */
