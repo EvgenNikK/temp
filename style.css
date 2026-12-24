@@ -1,10 +1,10 @@
 :root {
   --primary: #0070ff;
-  --on-primary: #ffffff;
-  --surface: #ffffff;
-  --bg: #ffffff;
+  --on-primary: #fff;
+  --surface: #fff;
+  --bg: #fff;
   --text: #212121;
-  --icon-muted: #757575;
+  --muted: #757575;
   --divider: #e0e0e0;
 }
 
@@ -16,13 +16,17 @@
 }
 
 body {
-  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 16px/1.45 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+input, button {
+  font: inherit;
 }
 
 svg {
@@ -32,7 +36,7 @@ svg {
   flex-shrink: 0;
 }
 
-/* ВЕРХНЯЯ ПАНЕЛЬ (APP BAR + TABS) */
+/* ВЕРХНЯЯ ПАНЕЛЬ + ТАБЫ */
 header {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -67,7 +71,6 @@ header nav {
   position: relative;
 }
 
-/* Плавный индикатор активного таба */
 header nav::after {
   content: "";
   position: absolute;
@@ -87,7 +90,9 @@ header [role="tab"] {
   background: none;
   border: 0;
   color: rgba(255, 255, 255, .8);
-  font: 600 14px/1 inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: .6px;
   padding: 14px 8px;
@@ -100,7 +105,7 @@ header [role="tab"][aria-selected="true"] {
   font-weight: 700;
 }
 
-/* ВЫЕЗЖАЮЩЕЕ МЕНЮ (DRAWER) */
+/* ВЫЕЗЖАЮЩЕЕ МЕНЮ */
 aside {
   position: fixed;
   inset: 0 auto 0 0;
@@ -175,7 +180,7 @@ aside a:active {
 }
 
 aside a svg {
-  color: var(--icon-muted);
+  color: var(--muted);
 }
 
 aside hr {
@@ -184,7 +189,7 @@ aside hr {
   margin: 8px 0;
 }
 
-/* ОСНОВНОЙ КОНТЕНТ (ГОРИЗОНТАЛЬНАЯ ЛЕНТА ВКЛАДОК) */
+/* ОСНОВНОЙ КОНТЕНТ */
 main {
   flex: 1;
   display: flex;
@@ -202,13 +207,17 @@ main > section {
   padding: 20px 16px;
 }
 
-/* ВКЛАДКА ГЕНЕРАТОРА */
 #gen {
   display: flex;
   flex-direction: column;
   gap: 22px;
   max-width: 520px;
   margin: 0 auto;
+}
+
+/* ЕДИНОЕ СКРУГЛЕНИЕ ЭЛЕМЕНТОВ */
+.hint, .field input, .btn {
+  border-radius: 10px;
 }
 
 /* ПЛАШКА-ПОДСКАЗКА */
@@ -218,9 +227,7 @@ main > section {
   gap: 14px;
   padding: 16px;
   background: #edf5ff;
-  border-radius: 10px;
   font-size: 14.5px;
-  line-height: 1.45;
   color: #3c4858;
 }
 
@@ -230,7 +237,7 @@ main > section {
   color: var(--primary);
 }
 
-/* TEXT FIELD (OUTLINED MATERIAL DESIGN) */
+/* ТЕКСТОВОЕ ПОЛЕ (OUTLINED) */
 .field {
   position: relative;
 }
@@ -239,11 +246,9 @@ main > section {
   width: 100%;
   height: 56px;
   padding: 16px 16px 16px 48px;
-  font: 16px/1.2 inherit;
   color: var(--text);
   background: var(--surface);
   border: 1.5px solid #c4cdd5;
-  border-radius: 10px;
   outline: none;
   transition: border-color .15s;
 }
@@ -252,21 +257,16 @@ main > section {
   position: absolute;
   left: 15px;
   top: 16px;
-  color: var(--icon-muted);
+  color: var(--muted);
   pointer-events: none;
   transition: color .15s;
-}
-
-.field input:focus + svg {
-  color: var(--primary);
 }
 
 .field label {
   position: absolute;
   left: 44px;
-  top: 18px;
+  top: 17px;
   padding: 0 6px;
-  font-size: 16px;
   color: #8c96a4;
   background: var(--surface);
   pointer-events: none;
@@ -277,19 +277,21 @@ main > section {
   content: attr(data-full);
 }
 
-.field input:focus,
-.field input:not(:placeholder-shown) {
+.field input:focus {
   padding: 15.5px 15.5px 15.5px 47.5px;
   border: 2px solid var(--primary);
 }
 
+.field input:focus + svg {
+  color: var(--primary);
+}
+
 .field input:focus ~ label,
 .field input:not(:placeholder-shown) ~ label {
-  transform: translate(-30px, -27px);
+  transform: translate(-30px, -26px);
   font-size: 12px;
   font-weight: 500;
   color: var(--primary);
-  background: var(--surface);
 }
 
 .field input:focus ~ label::after,
@@ -297,12 +299,8 @@ main > section {
   content: attr(data-short);
 }
 
-.field input:not(:focus):not(:placeholder-shown) {
-  border-color: #c4cdd5;
-}
-
 .field input:not(:focus):not(:placeholder-shown) ~ label {
-  color: var(--icon-muted);
+  color: var(--muted);
 }
 
 .field small {
@@ -312,7 +310,7 @@ main > section {
   color: #5c6878;
 }
 
-/* MATERIAL BUTTON */
+/* КНОПКА */
 .btn {
   width: 100%;
   height: 50px;
@@ -323,8 +321,9 @@ main > section {
   background: var(--primary);
   color: var(--on-primary);
   border: 0;
-  border-radius: 10px;
-  font: 700 15px/1 inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: .6px;
   box-shadow: 0 4px 12px rgba(0, 112, 255, .28);
