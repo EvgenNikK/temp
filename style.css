@@ -201,18 +201,19 @@ main > section {
   padding: 20px 16px;
 }
 
-/* ЦЕНТРОВКА ВКЛАДКИ ГЕНЕРАТОРА */
+/* ВКЛАДКА ГЕНЕРАТОРА (БЕЗ ПУСТОТЫ СВЕРХУ) */
 #gen {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 24px;
+  gap: 22px;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
-/* ПЛАШКА-ПОДСКАЗКА */
+/* ПЛАШКА-ПОДСКАЗКА (ИКОНКА ПО ЦЕНТРУ ТЕКСТА) */
 .hint {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
   padding: 16px;
   background: #edf5ff;
@@ -225,7 +226,6 @@ main > section {
 .hint svg {
   width: 22px;
   height: 22px;
-  margin-top: 2px;
   color: var(--primary);
 }
 
@@ -269,12 +269,10 @@ main > section {
   transition: transform .15s, font-size .15s, color .15s;
 }
 
-/* В покое показываем полный текст */
 .field label::after {
   content: attr(data-full);
 }
 
-/* При фокусе или заполненном поле: поднимаем лейбл и сокращаем текст */
 .field input:focus,
 .field input:not(:placeholder-shown) {
   padding: 15.5px 15.5px 15.5px 47.5px;
@@ -295,7 +293,6 @@ main > section {
   content: attr(data-short);
 }
 
-/* Если поле заполнено, но фокус ушёл — рамка и лейбл снова нейтральные */
 .field input:not(:focus):not(:placeholder-shown) {
   border-color: #c4cdd5;
 }
