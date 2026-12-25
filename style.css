@@ -43,7 +43,7 @@ svg {
 }
 
 /* ЗАПРЕТ СЛУЧАЙНОГО ВЫДЕЛЕНИЯ ТЕКСТА */
-header, aside, .btn, .presets, .pin-modal {
+header, aside, .btn, .presets, .pin-modal, .toast {
   user-select: none;
   -webkit-user-select: none;
 }
@@ -199,7 +199,7 @@ aside hr {
   margin: 8px 0;
 }
 
-/* ОСНОВНОЙ КОНТЕНТ БЕЗ БЕСКОНЕЧНОЙ ПРОКРУТКИ */
+/* ОСНОВНОЙ КОНТЕНТ */
 main {
   flex: 1;
   display: flex;
@@ -535,4 +535,35 @@ main > section {
   background: #e2e8f0;
   color: #94a3b8;
   pointer-events: none;
+}
+
+/* ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ О КОПИРОВАНИИ */
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  max-width: 480px;
+  margin: 0 auto;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(22, 163, 74, .32);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
 }
