@@ -16,11 +16,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html, body {
+  overflow-x: clip;
+  width: 100%;
+}
+
 body {
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -141,14 +145,11 @@ aside::before {
   width: 100vw;
   height: 100dvh;
   background: rgba(0, 0, 0, .45);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s;
+  display: none;
 }
 
 aside.open::before {
-  opacity: 1;
-  pointer-events: auto;
+  display: block;
 }
 
 aside > div {
@@ -485,13 +486,13 @@ main > section {
 
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3, 74px);
-  gap: 16px 22px;
+  grid-template-columns: repeat(3, min(74px, 21vw));
+  gap: 14px min(22px, 5vw);
 }
 
 .keypad button {
-  width: 74px;
-  height: 74px;
+  width: min(74px, 21vw);
+  height: min(74px, 21vw);
   border-radius: 50%;
   border: 0;
   background: #edf5ff;

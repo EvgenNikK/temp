@@ -23,7 +23,9 @@ function setPage(index) {
 document.getElementById('menu-btn').onclick = () => drawer.classList.add('open');
 
 drawer.onclick = (e) => {
-  if (e.target === drawer || e.target.closest('a')) {
+  const link = e.target.closest('a');
+  if (link) e.preventDefault();
+  if (e.target === drawer || link) {
     drawer.classList.remove('open');
   }
 };
