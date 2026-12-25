@@ -17,16 +17,15 @@
 }
 
 html, body {
+  overflow-x: clip;
   width: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  overscroll-behavior: none;
 }
 
 body {
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -56,7 +55,8 @@ header {
   background: var(--primary);
   color: var(--on-primary);
   box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
-  flex-shrink: 0;
+  position: sticky;
+  top: 0;
   z-index: 10;
   padding-top: env(safe-area-inset-top);
 }
@@ -204,7 +204,6 @@ main {
   flex: 1;
   display: flex;
   width: 200%;
-  min-height: 0;
   transition: transform var(--ease);
   touch-action: pan-y;
   will-change: transform;
@@ -216,8 +215,6 @@ body[data-page="1"] main {
 
 main > section {
   width: 50%;
-  height: 100%;
-  overflow-y: auto;
   padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
 }
 
