@@ -37,8 +37,8 @@ svg {
   flex-shrink: 0;
 }
 
-/* ЗАПРЕТ СЛУЧАЙНОГО ВЫДЕЛЕНИЯ ТЕКСТА НА КНОПКАХ И В МЕНЮ */
-header, aside, .btn {
+/* ЗАПРЕТ СЛУЧАЙНОГО ВЫДЕЛЕНИЯ ТЕКСТА */
+header, aside, .btn, .presets, .pin-modal {
   user-select: none;
   -webkit-user-select: none;
 }
@@ -133,7 +133,6 @@ aside.open {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
 }
 
-/* Исправленный оверлей без привязки к 280px */
 aside::before {
   content: "";
   position: fixed;
@@ -227,7 +226,7 @@ main > section {
 }
 
 /* ЕДИНОЕ СКРУГЛЕНИЕ ЭЛЕМЕНТОВ */
-.hint, .field input, .btn {
+.hint, .field input, .btn, .preset-btn {
   border-radius: 10px;
 }
 
@@ -253,7 +252,7 @@ main > section {
   pointer-events: none;
 }
 
-/* ТЕКСТОВОЕ ПОЛЕ (БЕЗ ПРЫЖКА ПРИ ФОКУСЕ) */
+/* ТЕКСТОВОЕ ПОЛЕ (OUTLINED) */
 .field {
   position: relative;
 }
@@ -331,7 +330,7 @@ main > section {
   color: #5c6878;
 }
 
-/* КНОПКА С ПЛОТНЫМ ЖИРНЫМ ШРИФТОМ */
+/* КНОПКА ГЕНЕРАЦИИ */
 .btn {
   width: 100%;
   height: 50px;
@@ -362,14 +361,9 @@ main > section {
   filter: brightness(.94);
   box-shadow: 0 2px 6px rgba(0, 112, 255, .2);
 }
-/* Добавляем скругление и запрет выделения к общим правилам */
-.preset-btn {
-  border-radius: 10px;
-}
 
+/* БЛОК БЫСТРОГО ВЫБОРА */
 .presets {
-  user-select: none;
-  -webkit-user-select: none;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -420,4 +414,115 @@ main > section {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+/* МОДАЛЬНОЕ ОКНО ПИН-КОДА */
+.pin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+.pin-modal[hidden] {
+  display: none;
+}
+
+.close-btn {
+  align-self: flex-end;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 8px;
+  display: flex;
+  cursor: pointer;
+}
+
+.pin-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge {
+  background: #edf5ff;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.pin-head h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dots {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pop .15s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(.4); }
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 74px);
+  gap: 16px 22px;
+}
+
+.keypad button {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 0;
+  background: #edf5ff;
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .1s, background .15s, color .15s;
+}
+
+.keypad button:active {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: scale(.94);
+}
+
+.keypad .del {
+  background: none;
+  color: var(--muted);
+}
+
+.keypad .ok {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.keypad .ok:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  pointer-events: none;
 }

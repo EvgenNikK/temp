@@ -1,6 +1,14 @@
 const drawer = document.getElementById('drawer');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
+const genInput = document.getElementById('site-input');
+const pinModal = document.getElementById('pin-modal');
+const pinSite = document.getElementById('pin-site');
+const pinDots = document.getElementById('pin-dots');
+const pinOk = document.getElementById('pin-ok');
+
 let page = 0;
+let currentSite = '';
+let pin = '';
 
 // Переключение вкладок по индексу (0 или 1)
 function setPage(index) {
@@ -15,7 +23,6 @@ function setPage(index) {
 document.getElementById('menu-btn').onclick = () => drawer.classList.add('open');
 
 drawer.onclick = (e) => {
-  // Закрытие при клике на затемнение справа от меню или на пункт ссылки
   if (e.target === drawer || e.target.closest('a')) {
     drawer.classList.remove('open');
   }
@@ -37,7 +44,7 @@ document.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 document.addEventListener('touchend', (e) => {
-  if (ignoreSwipe) return;
+  if (ignoreSwipe || !pinModal.hidden) return;
 
   const dx = e.changedTouches[0].clientX - startX;
   const dy = e.changedTouches[0].clientY - startY;
@@ -52,11 +59,66 @@ document.addEventListener('touchend', (e) => {
     setPage(page + (dx < 0 ? 1 : -1));
   }
 }, { passive: true });
-const genInput = document.querySelector('#gen input');
 
+// Модальное окно ПИН-кода
+function openPinModal(site) {
+  const cleanSite = site.trim();
+  if (!cleanSite) {
+    genInput.focus();
+    return;
+  }
+  currentSite = cleanSite;
+  pin = '';
+  pinSite.textContent = currentSite;
+  pinDots.innerHTML = '';
+  pinOk.disabled = true;
+  pinModal.hidden = false;
+  genInput.blur();
+}
+
+function closePinModal() {
+  pinModal.hidden = true;
+  pin = '';
+}
+
+// Клик по популярным сервисам или кнопке "Сгенерировать"
 document.getElementById('gen').addEventListener('click', (e) => {
   const preset = e.target.closest('.preset-btn');
-  if (!preset) return;
-  genInput.value = preset.dataset.domain;
-  genInput.focus();
+  if (preset) {
+    genInput.value = preset.dataset.domain;
+    openPinModal(preset.dataset.domain);
+    return;
+  }
+
+  if (e.target.closest('.btn')) {
+    openPinModal(genInput.value);
+  }
 });
+
+// Клик по сохранённому сайту на второй вкладке
+document.getElementById('saved').addEventListener('click', (e) => {
+  const item = e.target.closest('[data-saved-site]');
+  if (item) openPinModal(item.dataset.savedSite);
+});
+
+// Управление цифровой клавиатурой
+document.getElementById('pin-close').onclick = closePinModal;
+
+document.getElementById('keypad').onclick = (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+
+  if (btn.classList.contains('del')) {
+    pin = pin.slice(0, -1);
+  } else if (btn.classList.contains('ok')) {
+    const result = currentSite + '+' + pin;
+    closePinModal();
+    alert(result);
+    return;
+  } else {
+    pin += btn.textContent;
+  }
+
+  pinDots.innerHTML = '<span></span>'.repeat(pin.length);
+  pinOk.disabled = !pin.length;
+};
