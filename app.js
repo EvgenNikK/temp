@@ -1,20 +1,22 @@
 const App = {
-  // Длина пароля по умолчанию (потом свяжем с настройками)
+  STORAGE_KEY: 'saved_bookmarks',
+
   getLength() {
     return Number(localStorage.getItem('pwd_length')) || 17;
   },
 
-  // Извлечение домена / e-mail / названия приложения в нижнем регистре
+  setLength(len) {
+    localStorage.setItem('pwd_length', String(len));
+  },
+
   extractDomain(input) {
     let str = input.trim().toLowerCase();
     if (!str) return '';
 
-    // Если это e-mail (содержит @ и нет слешей), убираем случайные пробелы
     if (str.includes('@') && !str.includes('/')) {
       return str.replace(/\s+/g, '');
     }
 
-    // Если это URL или домен (есть протокол, слеш или точка без пробелов)
     if (str.includes('://') || str.includes('/') || (str.includes('.') && !str.includes(' '))) {
       str = str
         .replace(/\s+/g, '')
@@ -35,16 +37,61 @@ const App = {
       return lastTwo;
     }
 
-    // Обычное название приложения (схлопываем двойные пробелы)
     return str.replace(/\s+/g, ' ');
   },
 
-  // Форматирование ключа с заглавной буквы для отображения в UI
   formatTitle(key) {
     return key ? key.charAt(0).toUpperCase() + key.slice(1) : '';
   },
 
-  // Чистый криптографический генератор (PBKDF2 + SHA-256)
+  getBadgeStyle(key) {
+    const known = {
+      'госуслуги': { bg: '#0d4cd3', text: 'Г' },
+      'google':    { bg: '#ea4335', text: 'G' },
+      'яндекс':    { bg: '#fc3f1d', text: 'Я' },
+      'mail.ru':   { bg: '#005ff9', text: '@' },
+      'вконтакте': { bg: '#0077ff', text: 'VK' },
+      'сбербанк':  { bg: '#21a038', text: 'С' }
+    };
+    if (known[key]) return known[key];
+
+    const palette = ['#0070ff', '#0d9488', '#7c3aed', '#db2777', '#ea580c', '#2563eb', '#059669'];
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+      hash = key.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const color = palette[Math.abs(hash) % palette.length];
+    return { bg: color, text: key.charAt(0).toUpperCase() };
+  },
+
+  getBookmarks() {
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      return list.sort((a, b) => a.localeCompare(b, 'ru'));
+    } catch {
+      return [];
+    }
+  },
+
+  hasBookmark(key) {
+    return this.getBookmarks().includes(key);
+  },
+
+  addBookmark(key) {
+    const list = this.getBookmarks();
+    if (!list.includes(key)) {
+      list.push(key);
+      list.sort((a, b) => a.localeCompare(b, 'ru'));
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list));
+    }
+  },
+
+  removeBookmark(key) {
+    const list = this.getBookmarks().filter(item => item !== key);
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list));
+  },
+
   async generatePassword(domain, salt, length = this.getLength()) {
     const enc = new TextEncoder();
 
@@ -86,7 +133,6 @@ const App = {
       chars.push(all[bytes[i] % all.length]);
     }
 
-    // Детерминированное перемешивание Фишера — Йетса
     for (let i = chars.length - 1; i > 0; i--) {
       const j = bytes[i + length] % (i + 1);
       [chars[i], chars[j]] = [chars[j], chars[i]];
@@ -95,7 +141,6 @@ const App = {
     return chars.join('');
   },
 
-  // Копирование пароля в буфер обмена
   async copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
