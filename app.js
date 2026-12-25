@@ -1,14 +1,49 @@
 const drawer = document.getElementById('drawer');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const genInput = document.getElementById('site-input');
+const domainPreview = document.getElementById('domain-preview');
 const pinModal = document.getElementById('pin-modal');
 const pinSite = document.getElementById('pin-site');
 const pinDots = document.getElementById('pin-dots');
 const pinOk = document.getElementById('pin-ok');
 
 let page = 0;
-let currentSite = '';
+let currentSiteKey = ''; // Всегда в нижнем регистре (для базы и PBKDF2)
 let pin = '';
+
+// Попытка заблокировать портретную ориентацию при первом взаимодействии (работает в PWA)
+document.addEventListener('pointerdown', () => {
+  if (screen.orientation && screen.orientation.lock) {
+    screen.orientation.lock('portrait').catch(() => {});
+  }
+}, { once: true });
+
+// Извлечение домена/имени и приведение к нижнему регистру для базы
+function normalizeKey(raw) {
+  let val = raw.trim().toLowerCase();
+  if (!val) return '';
+
+  // Если похоже на URL (есть протокол или слеши), вырезаем домен
+  if (val.includes('://') || val.includes('/')) {
+    val = val.replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split('/')[0].split('?')[0].split('#')[0];
+  } else if (!val.includes('@')) {
+    val = val.replace(/^www\./, '');
+  }
+  return val.trim();
+}
+
+// Форматирование для красивого вывода в интерфейсе (первая буква заглавная)
+function formatTitle(key) {
+  return key ? key.charAt(0).toUpperCase() + key.slice(1) : '';
+}
+
+// Динамическая подсказка при наборе текста
+function updatePreview() {
+  const key = normalizeKey(genInput.value);
+  domainPreview.textContent = key ? `Сохранится как: ${key}` : '';
+}
+
+genInput.addEventListener('input', updatePreview);
 
 // Переключение вкладок по индексу (0 или 1)
 function setPage(index) {
@@ -63,15 +98,15 @@ document.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 // Модальное окно ПИН-кода
-function openPinModal(site) {
-  const cleanSite = site.trim();
-  if (!cleanSite) {
+function openPinModal(rawSite) {
+  const key = normalizeKey(rawSite);
+  if (!key) {
     genInput.focus();
     return;
   }
-  currentSite = cleanSite;
+  currentSiteKey = key; // Храним в нижнем регистре
   pin = '';
-  pinSite.textContent = currentSite;
+  pinSite.textContent = formatTitle(key); // Выводим с заглавной буквы
   pinDots.innerHTML = '';
   pinOk.disabled = true;
   pinModal.hidden = false;
@@ -87,8 +122,9 @@ function closePinModal() {
 document.getElementById('gen').addEventListener('click', (e) => {
   const preset = e.target.closest('.preset-btn');
   if (preset) {
-    genInput.value = preset.dataset.domain;
-    openPinModal(preset.dataset.domain);
+    genInput.value = preset.dataset.name;
+    updatePreview();
+    openPinModal(preset.dataset.name);
     return;
   }
 
@@ -113,7 +149,7 @@ document.getElementById('keypad').onclick = (e) => {
   if (btn.classList.contains('del')) {
     pin = pin.slice(0, -1);
   } else if (btn.classList.contains('ok')) {
-    const result = currentSite + '+' + pin;
+    const result = currentSiteKey + '+' + pin;
     closePinModal();
     alert(result);
     return;
