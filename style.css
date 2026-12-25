@@ -862,3 +862,54 @@ main > section {
   color: var(--muted);
   padding: 0 2px;
 }
+/* МОДАЛЬНОЕ ОКНО СИНХРОНИЗАЦИИ */
+.sync-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.sync-area {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #c4cdd5;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 13px/1.4 ui-monospace, "Roboto Mono", monospace;
+  resize: none;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.sync-area:focus {
+  border-color: var(--primary);
+}
+
+.secondary-btn {
+  background: #edf5ff;
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.secondary-btn:active {
+  background: #dbeafe;
+  filter: none;
+}
+/* О ПРОГРАММЕ */
+.about-list p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.about-list strong {
+  color: var(--text);
+}
+
+.version-tag {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}

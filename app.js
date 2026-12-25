@@ -92,6 +92,50 @@ const App = {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list));
   },
 
+  exportData() {
+    const payload = {
+      v: 1,
+      len: this.getLength(),
+      items: this.getBookmarks()
+    };
+    const json = JSON.stringify(payload);
+    return btoa(unescape(encodeURIComponent(json)));
+  },
+
+  importData(code) {
+    const clean = code.trim();
+    if (!clean) throw new Error('Вставьте код для загрузки');
+
+    let parsed;
+    try {
+      const json = decodeURIComponent(escape(atob(clean)));
+      parsed = JSON.parse(json);
+    } catch {
+      throw new Error('Неверный формат кода');
+    }
+
+    if (!parsed || !Array.isArray(parsed.items)) {
+      throw new Error('В коде не найдены закладки');
+    }
+
+    let addedCount = 0;
+    parsed.items.forEach(raw => {
+      if (typeof raw === 'string') {
+        const key = this.extractDomain(raw);
+        if (key && !this.hasBookmark(key)) {
+          this.addBookmark(key);
+          addedCount++;
+        }
+      }
+    });
+
+    if (parsed.len && Number(parsed.len) >= 8 && Number(parsed.len) <= 32) {
+      this.setLength(Number(parsed.len));
+    }
+
+    return addedCount;
+  },
+
   async generatePassword(domain, salt, length = this.getLength()) {
     const enc = new TextEncoder();
 

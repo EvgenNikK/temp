@@ -21,7 +21,11 @@ const saveDialogText = document.getElementById('save-dialog-text');
 const settingsModal = document.getElementById('settings-modal');
 const lengthRange = document.getElementById('length-range');
 const lengthVal = document.getElementById('length-val');
+const syncModal = document.getElementById('sync-modal');
+const importInput = document.getElementById('import-input');
+const aboutModal = document.getElementById('about-modal');
 const toast = document.getElementById('toast');
+const toastText = toast.querySelector('span');
 
 let page = 0;
 let currentSiteKey = '';
@@ -38,15 +42,50 @@ if (lengthRange && lengthVal) {
   lengthRange.oninput = () => {
     const val = Number(lengthRange.value);
     lengthVal.textContent = val;
-    if (App.setLength) App.setLength(val);
-    else localStorage.setItem('pwd_length', String(val));
+    App.setLength(val);
   };
 }
 
-const settingsClose = document.getElementById('settings-close');
-if (settingsClose && settingsModal) {
-  settingsClose.onclick = () => {
+if (settingsModal) {
+  document.getElementById('settings-close').onclick = () => {
     settingsModal.hidden = true;
+  };
+}
+
+// Управление окном синхронизации
+if (syncModal) {
+  document.getElementById('sync-close').onclick = () => {
+    syncModal.hidden = true;
+  };
+
+  document.getElementById('export-btn').onclick = async () => {
+    const code = App.exportData();
+    await App.copyText(code);
+    showToast('Код закладок скопирован — отправьте его на другое устройство');
+  };
+
+  document.getElementById('import-btn').onclick = () => {
+    try {
+      const added = App.importData(importInput.value);
+      renderBookmarks();
+      if (lengthRange && lengthVal) {
+        const len = App.getLength();
+        lengthRange.value = len;
+        lengthVal.textContent = len;
+      }
+      importInput.value = '';
+      syncModal.hidden = true;
+      showToast(added > 0 ? `Добавлено закладок: ${added}` : 'Все закладки из кода уже есть в списке');
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+}
+
+// Управление окном "О программе"
+if (aboutModal) {
+  document.getElementById('about-close').onclick = () => {
+    aboutModal.hidden = true;
   };
 }
 
@@ -72,7 +111,7 @@ function renderBookmarks() {
           <span class="saved-name">${title}</span>
         </div>
         <button type="button" class="del-btn" data-del-site="${key}" aria-label="Удалить ${title}">
-          <svg><use href="#trash"/></svg>
+          <svg><use href="icons.svg#trash"/></svg>
         </button>
       </div>
     `;
@@ -85,7 +124,8 @@ editToggle.onchange = () => {
 };
 
 // Всплывающее уведомление
-function showToast(duration = 3500) {
+function showToast(message = 'Пароль скопирован — можно вставить его в поле с паролем', duration = 3500) {
+  toastText.textContent = message;
   toast.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
@@ -125,6 +165,11 @@ drawer.onclick = (e) => {
     const hash = link.getAttribute('href');
     if (hash === '#settings' && settingsModal) {
       settingsModal.hidden = false;
+    } else if (hash === '#sync' && syncModal) {
+      importInput.value = '';
+      syncModal.hidden = false;
+    } else if (hash === '#about' && aboutModal) {
+      aboutModal.hidden = false;
     }
     return;
   }
@@ -150,7 +195,11 @@ document.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 document.addEventListener('touchend', (e) => {
-  const isModalOpen = !pinModal.hidden || !saveDialog.hidden || (settingsModal && !settingsModal.hidden);
+  const isModalOpen = !pinModal.hidden || !saveDialog.hidden ||
+    (settingsModal && !settingsModal.hidden) ||
+    (syncModal && !syncModal.hidden) ||
+    (aboutModal && !aboutModal.hidden);
+
   if (ignoreSwipe || isModalOpen) return;
 
   const touch = e.changedTouches[0];
@@ -276,5 +325,11 @@ document.getElementById('keypad').onclick = async (e) => {
   pinOk.disabled = !pin.length;
 };
 
-// Первичная отрисовка сохранённых закладок при запуске
+// Первичная отрисовка закладок и регистрация Service Worker для PWA
 renderBookmarks();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}

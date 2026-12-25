@@ -4,28 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Генератор паролей</title>
+  <meta name="theme-color" content="#0070ff">
+<link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ЕДИНЫЙ СПРАЙТ ИКОНОК -->
-  <svg xmlns="http://w3.org" style="display: none;">
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
-    <symbol id="key" viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></symbol>
-    <symbol id="settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
-    <symbol id="sync" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></symbol>
-    <symbol id="info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
-    <symbol id="backspace" viewBox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
-    <symbol id="trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
-  </svg>
-
   <!-- ВЕРХНЯЯ ПАНЕЛЬ + ТАБЫ -->
   <header>
     <button type="button" id="menu-btn" aria-label="Меню">
-      <svg><use href="#menu"/></svg>
+     <svg><use href="icons.svg#menu"/></svg>
     </button>
     <h1>Генератор паролей</h1>
     <nav role="tablist">
@@ -37,21 +25,21 @@
   <!-- ВЫЕЗЖАЮЩЕЕ МЕНЮ -->
   <aside id="drawer">
     <div>
-      <svg><use href="#key"/></svg>
+     <svg><use href="icons.svg#key"/></svg>
       <span>Генератор паролей</span>
     </div>
     <nav>
       <a href="#settings">
-        <svg><use href="#settings"/></svg>
+       <svg><use href="icons.svg#settings"/></svg>
         <span>Настройки</span>
       </a>
       <a href="#sync">
-        <svg><use href="#sync"/></svg>
+       <svg><use href="icons.svg#sync"/></svg>
         <span>Синхронизация</span>
       </a>
       <hr>
       <a href="#about">
-        <svg><use href="#info"/></svg>
+       <svg><use href="icons.svg#info"/></svg>
         <span>О программе</span>
       </a>
     </nav>
@@ -63,19 +51,19 @@
     <section>
       <div id="gen">
         <div class="hint">
-          <svg><use href="#info"/></svg>
+         <svg><use href="icons.svg#info"/></svg>
           Укажите сайт, приложение или e-mail, для которого нужен пароль — можно просто вставить ссылку из браузера. Нажмите «Сгенерировать» и следуйте подсказкам.
         </div>
 
         <div class="field">
           <input type="text" id="site-input" placeholder=" " autocomplete="off" />
-          <svg><use href="#globe"/></svg>
+         <svg><use href="icons.svg#globe"/></svg>
           <label for="site-input" data-full="Сайт, e-mail или приложение" data-short="Сайт..."></label>
           <small id="domain-preview"></small>
         </div>
 
         <button type="button" class="btn">
-          <svg><use href="#key"/></svg>
+         <svg><use href="icons.svg#key"/></svg>
           Сгенерировать
         </button>
 
@@ -126,7 +114,7 @@
         <div class="saved-list" id="saved-list"></div>
 
         <div class="empty-state" id="saved-empty">
-          <svg><use href="#key"/></svg>
+         <svg><use href="icons.svg#key"/></svg>
           <p>Пока нет сохранённых закладок</p>
           <small>Сгенерируйте пароль на первой вкладке, чтобы добавить сервис сюда</small>
         </div>
@@ -137,7 +125,7 @@
   <!-- МОДАЛЬНОЕ ОКНО ПИН-КОДА -->
   <div class="pin-modal" id="pin-modal" hidden>
     <button type="button" class="close-btn" id="pin-close" aria-label="Закрыть">
-      <svg><use href="#close"/></svg>
+     <svg><use href="icons.svg#close"/></svg>
     </button>
 
     <div class="pin-head">
@@ -151,11 +139,11 @@
       <button type="button">4</button><button type="button">5</button><button type="button">6</button>
       <button type="button">7</button><button type="button">8</button><button type="button">9</button>
       <button type="button" class="del" aria-label="Стереть">
-        <svg><use href="#backspace"/></svg>
+       <svg><use href="icons.svg#backspace"/></svg>
       </button>
       <button type="button">0</button>
       <button type="button" class="ok" id="pin-ok" disabled aria-label="Готово">
-        <svg><use href="#check"/></svg>
+       <svg><use href="icons.svg#check"/></svg>
       </button>
     </div>
   </div>
@@ -177,7 +165,7 @@
     <div class="modal-bar">
       <h2>Настройки</h2>
       <button type="button" class="close-btn" id="settings-close" aria-label="Закрыть">
-        <svg><use href="#close"/></svg>
+       <svg><use href="icons.svg#close"/></svg>
       </button>
     </div>
 
@@ -196,15 +184,73 @@
         </div>
       </div>
       <div class="hint">
-        <svg><use href="#info"/></svg>
+       <svg><use href="icons.svg#info"/></svg>
         Рекомендуемая длина — от 14 до 20 символов. Изменение длины повлияет на все создаваемые пароли (при той же длине пароль для сайта останется прежним).
       </div>
     </div>
   </div>
+  
+    <!-- МОДАЛЬНОЕ ОКНО СИНХРОНИЗАЦИИ -->
+  <div class="pin-modal settings-modal" id="sync-modal" hidden>
+    <div class="modal-bar">
+      <h2>Синхронизация</h2>
+      <button type="button" class="close-btn" id="sync-close" aria-label="Закрыть">
+       <svg><use href="icons.svg#close"/></svg>
+      </button>
+    </div>
 
+    <div class="settings-body">
+      <div class="setting-card">
+        <div class="setting-head">
+          <span>Перенос на другое устройство</span>
+        </div>
+        <p class="sync-desc">Скопируйте код закладок и отправьте его себе (например, в «Избранное» в мессенджере).</p>
+        <button type="button" class="btn" id="export-btn">
+         <svg><use href="icons.svg#copy"/></svg>
+          Скопировать код
+        </button>
+      </div>
+
+      <div class="setting-card">
+        <div class="setting-head">
+          <span>Загрузить из кода</span>
+        </div>
+        <textarea id="import-input" class="sync-area" rows="3" placeholder="Вставьте сюда скопированный код..."></textarea>
+        <button type="button" class="btn secondary-btn" id="import-btn">
+         <svg><use href="icons.svg#download"/></svg>
+          Добавить закладки
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- МОДАЛЬНОЕ ОКНО «О ПРОГРАММЕ» -->
+  <div class="pin-modal settings-modal" id="about-modal" hidden>
+    <div class="modal-bar">
+      <h2>О программе</h2>
+      <button type="button" class="close-btn" id="about-close" aria-label="Закрыть">
+       <svg><use href="icons.svg#close"/></svg>
+      </button>
+    </div>
+
+    <div class="settings-body">
+      <div class="hint">
+       <svg><use href="icons.svg#key"/></svg>
+        Больше никаких бумажек и страха, что базу паролей взломают. Приложение нигде не сохраняет ваши пароли, а каждый раз заново вычисляет нужную комбинацию из названия сервиса и вашего ПИН-кода.
+      </div>
+
+      <div class="setting-card about-list">
+        <p><strong>Ничего не хранится в памяти</strong> — украсть или слить ваши пароли невозможно, их просто нет в телефоне.</p>
+        <p><strong>Всегда одинаковый результат</strong> — один и тот же сервис и ПИН-код дадут тот же пароль на любом устройстве.</p>
+        <p><strong>Работает без интернета</strong> — генерация происходит прямо на вашем смартфоне.</p>
+      </div>
+
+      <span class="version-tag">Версия 1.0 • Работает офлайн</span>
+    </div>
+  </div>
+  
   <!-- УВЕДОМЛЕНИЕ О КОПИРОВАНИИ ПАРОЛЯ -->
   <div class="toast" id="toast">
-    <svg><use href="#check"/></svg>
+   <svg><use href="icons.svg#check"/></svg>
     <span>Пароль скопирован — можно вставить его в поле с паролем</span>
   </div>
 
