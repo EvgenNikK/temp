@@ -135,7 +135,7 @@ function showToast(message = 'Пароль скопирован — можно �
 // Подсказка ключа под полем ввода
 function updatePreview() {
   const key = App.extractDomain(genInput.value);
-  domainPreview.textContent = key ? `Ключ пароля: ${key}` : '';
+  domainPreview.textContent = key ? `Закладка: ${key}` : '';
 }
 
 genInput.addEventListener('input', updatePreview);
