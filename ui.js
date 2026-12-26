@@ -313,35 +313,33 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
-// Показ "О программе" при первом посещении
-if (!localStorage.getItem('first_visit_done')) {
-  localStorage.setItem('first_visit_done', '1');
-  aboutModal.hidden = false;
-}
-
-// Перехват установки PWA для кнопки в меню
+// Перехват установки PWA для кнопки в меню и на странице "О программе"
 let deferredPrompt;
-const installLink = $('#install-link');
+const installBtns = [$('#install-link'), $('#install-about-btn')].filter(Boolean);
+
+const setInstallVisible = (visible) => {
+  installBtns.forEach(btn => (btn.hidden = !visible));
+};
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  if (installLink) installLink.hidden = false;
+  setInstallVisible(true);
 });
 
-if (installLink) {
-  installLink.onclick = async (e) => {
+installBtns.forEach(btn => {
+  btn.onclick = async (e) => {
     e.preventDefault();
     drawer.classList.remove('open');
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') installLink.hidden = true;
+    if (outcome === 'accepted') setInstallVisible(false);
     deferredPrompt = null;
   };
-}
+});
 
 window.addEventListener('appinstalled', () => {
-  if (installLink) installLink.hidden = true;
+  setInstallVisible(false);
   deferredPrompt = null;
 });
