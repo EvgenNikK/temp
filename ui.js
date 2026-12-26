@@ -1,31 +1,32 @@
-const drawer = document.getElementById('drawer');
+const $ = (sel, root = document) => root.querySelector(sel);
+
+const drawer = $('#drawer');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
-const genInput = document.getElementById('site-input');
-const domainPreview = document.getElementById('domain-preview');
+const genInput = $('#site-input');
+const domainPreview = $('#domain-preview');
+const presetsGrid = $('#presets-grid');
 
-// Элементы вкладки "Сохранённые"
-const savedWrap = document.querySelector('.saved-wrap');
-const savedBar = document.getElementById('saved-bar');
-const savedCount = document.getElementById('saved-count');
-const savedList = document.getElementById('saved-list');
-const savedEmpty = document.getElementById('saved-empty');
-const editToggle = document.getElementById('edit-toggle');
+const savedWrap = $('.saved-wrap');
+const savedBar = $('#saved-bar');
+const savedCount = $('#saved-count');
+const savedList = $('#saved-list');
+const savedEmpty = $('#saved-empty');
+const editToggle = $('#edit-toggle');
 
-// Элементы модальных окон и диалогов
-const pinModal = document.getElementById('pin-modal');
-const pinSite = document.getElementById('pin-site');
-const pinDots = document.getElementById('pin-dots');
-const pinOk = document.getElementById('pin-ok');
-const saveDialog = document.getElementById('save-dialog');
-const saveDialogText = document.getElementById('save-dialog-text');
-const settingsModal = document.getElementById('settings-modal');
-const lengthRange = document.getElementById('length-range');
-const lengthVal = document.getElementById('length-val');
-const syncModal = document.getElementById('sync-modal');
-const importInput = document.getElementById('import-input');
-const aboutModal = document.getElementById('about-modal');
-const toast = document.getElementById('toast');
-const toastText = toast.querySelector('span');
+const pinModal = $('#pin-modal');
+const pinSite = $('#pin-site');
+const pinDots = $('#pin-dots');
+const pinOk = $('#pin-ok');
+const saveDialog = $('#save-dialog');
+const saveDialogText = $('#save-dialog-text');
+const settingsModal = $('#settings-modal');
+const lengthRange = $('#length-range');
+const lengthVal = $('#length-val');
+const syncModal = $('#sync-modal');
+const importInput = $('#import-input');
+const aboutModal = $('#about-modal');
+const toast = $('#toast');
+const toastText = $('span', toast);
 
 let page = 0;
 let currentSiteKey = '';
@@ -33,63 +34,35 @@ let pendingSaveKey = '';
 let pin = '';
 let toastTimer;
 
-// Инициализация сохранённой длины пароля в настройках
-if (lengthRange && lengthVal) {
-  const savedLength = App.getLength();
-  lengthRange.value = savedLength;
-  lengthVal.textContent = savedLength;
-
-  lengthRange.oninput = () => {
-    const val = Number(lengthRange.value);
-    lengthVal.textContent = val;
-    App.setLength(val);
-  };
+// Синхронизация ползунка длины пароля
+function syncLengthUI() {
+  const len = App.getLength();
+  lengthRange.value = len;
+  lengthVal.textContent = len;
 }
 
-if (settingsModal) {
-  document.getElementById('settings-close').onclick = () => {
-    settingsModal.hidden = true;
-  };
+syncLengthUI();
+
+lengthRange.oninput = () => {
+  const val = Number(lengthRange.value);
+  lengthVal.textContent = val;
+  App.setLength(val);
+};
+
+// Отрисовка кнопок популярных сервисов из App.KNOWN_BRANDS
+function renderPresets() {
+  presetsGrid.innerHTML = Object.entries(App.KNOWN_BRANDS).map(([key, badge]) => {
+    const title = App.formatTitle(key);
+    return `
+      <button type="button" class="preset-btn" data-name="${title}">
+        <span class="brand-dot" style="background: ${badge.bg};">${badge.text}</span>
+        <span>${title}</span>
+      </button>
+    `;
+  }).join('');
 }
 
-// Управление окном синхронизации
-if (syncModal) {
-  document.getElementById('sync-close').onclick = () => {
-    syncModal.hidden = true;
-  };
-
-  document.getElementById('export-btn').onclick = async () => {
-    const code = App.exportData();
-    await App.copyText(code);
-    showToast('Код закладок скопирован — отправьте его на другое устройство');
-  };
-
-  document.getElementById('import-btn').onclick = () => {
-    try {
-      const added = App.importData(importInput.value);
-      renderBookmarks();
-      if (lengthRange && lengthVal) {
-        const len = App.getLength();
-        lengthRange.value = len;
-        lengthVal.textContent = len;
-      }
-      importInput.value = '';
-      syncModal.hidden = true;
-      showToast(added > 0 ? `Добавлено закладок: ${added}` : 'Все закладки из кода уже есть в списке');
-    } catch (err) {
-      alert(err.message);
-    }
-  };
-}
-
-// Управление окном "О программе"
-if (aboutModal) {
-  document.getElementById('about-close').onclick = () => {
-    aboutModal.hidden = true;
-  };
-}
-
-// Отрисовка списка закладок на вкладке "Сохранённые"
+// Отрисовка списка закладок
 function renderBookmarks() {
   const list = App.getBookmarks();
   savedBar.hidden = list.length === 0;
@@ -118,7 +91,35 @@ function renderBookmarks() {
   }).join('');
 }
 
-// Переключатель режима редактирования (показ корзин для удаления)
+// Единое закрытие всех модальных окон
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[id$="-close"]')) {
+    const modal = e.target.closest('.pin-modal');
+    if (modal) modal.hidden = true;
+    pin = '';
+  }
+});
+
+// Синхронизация (экспорт / импорт)
+$('#export-btn').onclick = async () => {
+  await App.copyText(App.exportData());
+  showToast('Код закладок скопирован — отправьте его на другое устройство');
+};
+
+$('#import-btn').onclick = () => {
+  try {
+    const added = App.importData(importInput.value);
+    renderBookmarks();
+    syncLengthUI();
+    importInput.value = '';
+    syncModal.hidden = true;
+    showToast(added > 0 ? `Добавлено закладок: ${added}` : 'Все закладки из кода уже есть в списке');
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+// Переключатель режима удаления
 editToggle.onchange = () => {
   savedWrap.classList.toggle('editing', editToggle.checked);
 };
@@ -131,7 +132,7 @@ function showToast(message = 'Пароль скопирован — можно �
   toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
 }
 
-// Динамическая подсказка под полем ввода
+// Подсказка ключа под полем ввода
 function updatePreview() {
   const key = App.extractDomain(genInput.value);
   domainPreview.textContent = key ? `Ключ пароля: ${key}` : '';
@@ -139,7 +140,7 @@ function updatePreview() {
 
 genInput.addEventListener('input', updatePreview);
 
-// Переключение вкладок по индексу (0 или 1)
+// Переключение вкладок
 function setPage(index) {
   const next = Math.max(0, Math.min(tabs.length - 1, index));
   if (next === page) return;
@@ -153,36 +154,33 @@ function setPage(index) {
   }
 }
 
-// Меню: открытие и единая обработка пунктов
-document.getElementById('menu-btn').onclick = () => drawer.classList.add('open');
+tabs.forEach((tab, i) => (tab.onclick = () => setPage(i)));
+
+// Боковое меню
+$('#menu-btn').onclick = () => drawer.classList.add('open');
+
+const modalsMap = {
+  '#settings': settingsModal,
+  '#sync': syncModal,
+  '#about': aboutModal
+};
 
 drawer.onclick = (e) => {
   const link = e.target.closest('a');
   if (link) {
     e.preventDefault();
     drawer.classList.remove('open');
-
-    const hash = link.getAttribute('href');
-    if (hash === '#settings' && settingsModal) {
-      settingsModal.hidden = false;
-    } else if (hash === '#sync' && syncModal) {
-      importInput.value = '';
-      syncModal.hidden = false;
-    } else if (hash === '#about' && aboutModal) {
-      aboutModal.hidden = false;
+    const targetModal = modalsMap[link.getAttribute('href')];
+    if (targetModal) {
+      if (targetModal === syncModal) importInput.value = '';
+      targetModal.hidden = false;
     }
     return;
   }
-
-  if (e.target === drawer) {
-    drawer.classList.remove('open');
-  }
+  if (e.target === drawer) drawer.classList.remove('open');
 };
 
-// Клик по табам
-tabs.forEach((tab, i) => (tab.onclick = () => setPage(i)));
-
-// Свайпы пальцем
+// Свайпы
 let startX = 0;
 let startY = 0;
 let ignoreSwipe = false;
@@ -195,11 +193,7 @@ document.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 document.addEventListener('touchend', (e) => {
-  const isModalOpen = !pinModal.hidden || !saveDialog.hidden ||
-    (settingsModal && !settingsModal.hidden) ||
-    (syncModal && !syncModal.hidden) ||
-    (aboutModal && !aboutModal.hidden);
-
+  const isModalOpen = Boolean($('.pin-modal:not([hidden]), .dialog-backdrop:not([hidden])'));
   if (ignoreSwipe || isModalOpen) return;
 
   const touch = e.changedTouches[0];
@@ -217,13 +211,11 @@ document.addEventListener('touchend', (e) => {
   }
 }, { passive: true });
 
-// Модальное окно ПИН-кода
+// ПИН-код и диалог закладок
 function openPinModal(rawSite) {
   const key = App.extractDomain(rawSite);
-  if (!key) {
-    genInput.focus();
-    return;
-  }
+  if (!key) return genInput.focus();
+
   currentSiteKey = key;
   pin = '';
   pinSite.textContent = App.formatTitle(key);
@@ -233,24 +225,18 @@ function openPinModal(rawSite) {
   genInput.blur();
 }
 
-function closePinModal() {
-  pinModal.hidden = true;
-  pin = '';
-}
-
-// Диалог добавления в закладки
 function openSaveDialog(key) {
   pendingSaveKey = key;
   saveDialogText.innerHTML = `Сервиса <strong>«${App.formatTitle(key)}»</strong> ещё нет в закладках. Добавить?`;
   saveDialog.hidden = false;
 }
 
-document.getElementById('save-no').onclick = () => {
+$('#save-no').onclick = () => {
   saveDialog.hidden = true;
   pendingSaveKey = '';
 };
 
-document.getElementById('save-yes').onclick = () => {
+$('#save-yes').onclick = () => {
   if (pendingSaveKey) {
     App.addBookmark(pendingSaveKey);
     renderBookmarks();
@@ -259,8 +245,8 @@ document.getElementById('save-yes').onclick = () => {
   pendingSaveKey = '';
 };
 
-// Клик по популярным сервисам или кнопке "Сгенерировать"
-document.getElementById('gen').addEventListener('click', (e) => {
+// События на первой и второй вкладках
+$('#gen').addEventListener('click', (e) => {
   const preset = e.target.closest('.preset-btn');
   if (preset) {
     genInput.value = preset.dataset.name;
@@ -268,13 +254,9 @@ document.getElementById('gen').addEventListener('click', (e) => {
     openPinModal(preset.dataset.name);
     return;
   }
-
-  if (e.target.closest('.btn')) {
-    openPinModal(genInput.value);
-  }
+  if (e.target.closest('.btn')) openPinModal(genInput.value);
 });
 
-// Клики на вкладке "Сохранённые"
 savedList.addEventListener('click', (e) => {
   const delBtn = e.target.closest('.del-btn');
   if (delBtn) {
@@ -282,17 +264,14 @@ savedList.addEventListener('click', (e) => {
     renderBookmarks();
     return;
   }
-
   if (savedWrap.classList.contains('editing')) return;
 
   const item = e.target.closest('.saved-item');
   if (item) openPinModal(item.dataset.savedSite);
 });
 
-// Управление цифровой клавиатурой и генерация пароля
-document.getElementById('pin-close').onclick = closePinModal;
-
-document.getElementById('keypad').onclick = async (e) => {
+// Цифровая клавиатура
+$('#keypad').onclick = async (e) => {
   const btn = e.target.closest('button');
   if (!btn) return;
 
@@ -306,14 +285,14 @@ document.getElementById('keypad').onclick = async (e) => {
     try {
       const password = await App.generatePassword(siteKey, salt);
       await App.copyText(password);
-      closePinModal();
+      pinModal.hidden = true;
+      pin = '';
       showToast();
 
-      if (!App.hasBookmark(siteKey)) {
-        openSaveDialog(siteKey);
-      }
+      if (!App.hasBookmark(siteKey)) openSaveDialog(siteKey);
     } catch (err) {
-      closePinModal();
+      pinModal.hidden = true;
+      pin = '';
       alert('Не удалось создать пароль: ' + err.message);
     }
     return;
@@ -325,7 +304,8 @@ document.getElementById('keypad').onclick = async (e) => {
   pinOk.disabled = !pin.length;
 };
 
-// Первичная отрисовка закладок и регистрация Service Worker для PWA
+// Инициализация
+renderPresets();
 renderBookmarks();
 
 if ('serviceWorker' in navigator) {

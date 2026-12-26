@@ -1,6 +1,15 @@
 const App = {
   STORAGE_KEY: 'saved_bookmarks',
 
+  KNOWN_BRANDS: {
+    'госуслуги': { bg: '#0d4cd3', text: 'Г' },
+    'google':    { bg: '#ea4335', text: 'G' },
+    'яндекс':    { bg: '#fc3f1d', text: 'Я' },
+    'mail.ru':   { bg: '#005ff9', text: '@' },
+    'вконтакте': { bg: '#0077ff', text: 'VK' },
+    'сбербанк':  { bg: '#21a038', text: 'С' }
+  },
+
   getLength() {
     return Number(localStorage.getItem('pwd_length')) || 17;
   },
@@ -45,23 +54,17 @@ const App = {
   },
 
   getBadgeStyle(key) {
-    const known = {
-      'госуслуги': { bg: '#0d4cd3', text: 'Г' },
-      'google':    { bg: '#ea4335', text: 'G' },
-      'яндекс':    { bg: '#fc3f1d', text: 'Я' },
-      'mail.ru':   { bg: '#005ff9', text: '@' },
-      'вконтакте': { bg: '#0077ff', text: 'VK' },
-      'сбербанк':  { bg: '#21a038', text: 'С' }
-    };
-    if (known[key]) return known[key];
+    if (this.KNOWN_BRANDS[key]) return this.KNOWN_BRANDS[key];
 
     const palette = ['#0070ff', '#0d9488', '#7c3aed', '#db2777', '#ea580c', '#2563eb', '#059669'];
     let hash = 0;
     for (let i = 0; i < key.length; i++) {
       hash = key.charCodeAt(i) + ((hash << 5) - hash);
     }
-    const color = palette[Math.abs(hash) % palette.length];
-    return { bg: color, text: key.charAt(0).toUpperCase() };
+    return {
+      bg: palette[Math.abs(hash) % palette.length],
+      text: key.charAt(0).toUpperCase()
+    };
   },
 
   getBookmarks() {
@@ -93,13 +96,9 @@ const App = {
   },
 
   exportData() {
-    const payload = {
-      v: 1,
-      len: this.getLength(),
-      items: this.getBookmarks()
-    };
-    const json = JSON.stringify(payload);
-    return btoa(unescape(encodeURIComponent(json)));
+    const payload = { v: 1, len: this.getLength(), items: this.getBookmarks() };
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    return btoa(String.fromCharCode(...bytes));
   },
 
   importData(code) {
@@ -108,8 +107,8 @@ const App = {
 
     let parsed;
     try {
-      const json = decodeURIComponent(escape(atob(clean)));
-      parsed = JSON.parse(json);
+      const bytes = Uint8Array.from(atob(clean), c => c.charCodeAt(0));
+      parsed = JSON.parse(new TextDecoder().decode(bytes));
     } catch {
       throw new Error('Неверный формат кода');
     }
@@ -129,8 +128,9 @@ const App = {
       }
     });
 
-    if (parsed.len && Number(parsed.len) >= 8 && Number(parsed.len) <= 32) {
-      this.setLength(Number(parsed.len));
+    const len = Number(parsed.len);
+    if (len >= 8 && len <= 32) {
+      this.setLength(len);
     }
 
     return addedCount;
@@ -159,7 +159,6 @@ const App = {
     );
 
     const bytes = new Uint8Array(derivedBits);
-
     const upper   = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     const lower   = 'abcdefghijklmnopqrstuvwxyz';
     const digits  = '0123456789';
