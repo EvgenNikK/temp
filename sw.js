@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passgen-v3';
+const CACHE_NAME = 'passgen-v1';
 
 const ASSETS = [
   './',
