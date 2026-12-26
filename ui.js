@@ -308,11 +308,19 @@ $('#keypad').onclick = async (e) => {
 renderPresets();
 renderBookmarks();
 
+// Показ "О программе" при первом посещении
+if (!localStorage.getItem('first_visit_done')) {
+  localStorage.setItem('first_visit_done', '1');
+  aboutModal.hidden = false;
+}
+
+// Регистрация Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
 // Перехват установки PWA для кнопки в меню и на странице "О программе"
 let deferredPrompt;
 const installBtns = [$('#install-link'), $('#install-about-btn')].filter(Boolean);
