@@ -313,3 +313,35 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+// Показ "О программе" при первом посещении
+if (!localStorage.getItem('first_visit_done')) {
+  localStorage.setItem('first_visit_done', '1');
+  aboutModal.hidden = false;
+}
+
+// Перехват установки PWA для кнопки в меню
+let deferredPrompt;
+const installLink = $('#install-link');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (installLink) installLink.hidden = false;
+});
+
+if (installLink) {
+  installLink.onclick = async (e) => {
+    e.preventDefault();
+    drawer.classList.remove('open');
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') installLink.hidden = true;
+    deferredPrompt = null;
+  };
+}
+
+window.addEventListener('appinstalled', () => {
+  if (installLink) installLink.hidden = true;
+  deferredPrompt = null;
+});

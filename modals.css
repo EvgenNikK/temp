@@ -233,7 +233,9 @@
 /* ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ */
 .toast {
   position: fixed;
-  inset: auto 16px calc(20px + env(safe-area-inset-bottom)) 16px;
+  top: calc(114px + env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
   max-width: 480px;
   margin: 0 auto;
   z-index: 60;
@@ -249,7 +251,7 @@
   line-height: 1.35;
   box-shadow: 0 8px 24px rgba(22, 163, 74, .32);
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(-16px);
   pointer-events: none;
   transition: opacity .2s, transform .2s;
 }
